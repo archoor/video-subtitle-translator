@@ -1,0 +1,54 @@
+[project]
+name = "video-subtitle-translator"
+version = "0.1.0"
+description = "Play online/local videos while transcribing the audio and showing live bilingual (translated) subtitles."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "archoor" }]
+keywords = ["subtitle", "translation", "transcription", "video", "yt-dlp", "stt", "llm", "fastapi"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Video",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+
+dependencies = [
+    # Web 服务（前端托管 + SSE 流式字幕 + Range 视频服务）
+    "fastapi>=0.110",
+    "uvicorn>=0.30",
+    "python-multipart>=0.0.9",
+    # 配置
+    "python-dotenv>=1.0",
+    # 云端 STT / LLM 调用
+    "requests>=2.31",
+    "httpx>=0.27",
+    "openai>=1.0",
+    # 视频下载（配合外部 ffmpeg/ffprobe 转码）
+    "yt-dlp>=2024.1",
+    # VAD 分段（云端模式精准时间戳）
+    "onnxruntime>=1.17",
+    "soundfile>=0.12",
+    "numpy>=1.26",
+    # fun-asr（可选后端）：本地音频先上传到阿里云 OSS
+    "oss2>=2.18",
+]
+
+[project.optional-dependencies]
+# 走 SOCKS5 代理访问视频站点时需要
+proxy = [
+    "socksio>=1.0",
+    "pysocks>=1.7.1",
+]
+
+[project.urls]
+Homepage = "https://github.com/archoor/video-subtitle-translator"
+Repository = "https://github.com/archoor/video-subtitle-translator"
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+# 以"从源码运行"的应用方式管理：uv 只装依赖，不把本项目当作可构建的包
+[tool.uv]
+package = false
