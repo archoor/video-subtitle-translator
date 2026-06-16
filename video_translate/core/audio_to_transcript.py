@@ -67,7 +67,7 @@ if str(_LIB) not in sys.path:
     sys.path.insert(0, str(_LIB))
 
 # 共用模块（与本脚本同级 scripts/lib/）
-from scripts.lib import transcript_common as tc
+from . import transcript_common as tc
 
 # ── 常量 ──────────────────────────────────────────────────────────────────────
 CHUNK_MINUTES: int = tc.CHUNK_MINUTES

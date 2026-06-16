@@ -10,10 +10,10 @@
 
 对外函数：
 - is_frozen()        是否处于 PyInstaller 冻结环境
-- resource_dir()     只读资源根（开发=subtitle_player/，冻结=_MEIPASS）
+- resource_dir()     只读资源根（开发=video_translate/，冻结=_MEIPASS）
 - frontend_dir()     前端静态资源目录
 - project_root()     项目根（开发态用于扫描；冻结态回退到 exe 目录）
-- user_data_dir()    可写用户数据目录（%APPDATA%/SubtitlePlayer 或 ~/.config/SubtitlePlayer）
+- user_data_dir()    可写用户数据目录（%APPDATA%/VideoTranslate 或 ~/.config/VideoTranslate）
 - load_env()         按优先级加载 .env 到环境变量（仅加载一次）
 """
 
@@ -23,7 +23,7 @@ import os
 import sys
 from pathlib import Path
 
-_APP_DIR_NAME = "SubtitlePlayer"
+_APP_DIR_NAME = "VideoTranslate"
 _env_loaded = False
 
 
@@ -36,7 +36,7 @@ def resource_dir() -> Path:
     """
     只读资源根目录。
     - 冻结态：PyInstaller 解压目录 `sys._MEIPASS`（其下含 frontend/）。
-    - 开发态：`subtitle_player/` 目录（backend 的上一级）。
+    - 开发态：`video_translate/` 目录（translate 的上一级）。
     """
     if is_frozen():
         return Path(getattr(sys, "_MEIPASS", Path(sys.executable).parent))
@@ -58,7 +58,7 @@ def exe_dir() -> Path:
 def project_root() -> Path:
     """
     项目根目录。
-    - 开发态：`subtitle_player/` 的上一级（即仓库根）。
+    - 开发态：`video_translate/` 的上一级（即仓库根）。
     - 冻结态：无源码结构，回退到 exe 所在目录。
     """
     if is_frozen():
@@ -69,7 +69,7 @@ def project_root() -> Path:
 def user_data_dir() -> Path:
     """
     可写的用户数据目录，存放上传文件、翻译配置等。
-    Windows: %APPDATA%/SubtitlePlayer；其他: ~/.config/SubtitlePlayer。
+    Windows: %APPDATA%/VideoTranslate；其他: ~/.config/VideoTranslate。
     目录不存在时自动创建。
     """
     if os.name == "nt":

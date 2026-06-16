@@ -14,11 +14,11 @@
   · 命中完成态整包缓存 .vtjob.json → 直接整包回放；
   · 否则读取增量文件，回放已完成内容，并从 transcribe_cursor 续转、补译未译段。
 
-复用：
-- scripts.lib.video_download              下载 + 转 Windows 可播放 mp4
-- video_translate.backend.live_transcribe fun-asr/VAD 流式转录（支持 resume_from/on_commit）
-- subtitle_player.backend.translator      LLM 批量翻译（_translate_batch + 凭据/参数）
-- subtitle_player.backend.parser          源语言判定
+内部模块：
+- video_translate.core.video_download      下载 + 转 Windows 可播放 mp4
+- video_translate.backend.live_transcribe  fun-asr/VAD 流式转录（支持 resume_from/on_commit）
+- video_translate.translate.translator     LLM 批量翻译（_translate_batch + 凭据/参数）
+- video_translate.translate.parser         源语言判定
 
 事件协议（type）：
   status/ready/lang/segment/translated/progress/error/done
@@ -31,16 +31,16 @@ import sys
 import threading
 from pathlib import Path
 
-# 注入仓库根，确保可 import scripts.* 与 subtitle_player.*
+# 注入仓库根，确保可 import video_translate.*（直接运行脚本时）
 _ROOT = Path(__file__).resolve().parents[2]
 if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
-from scripts.lib import transcript_common as tc  # noqa: E402
-from scripts.lib.transcript_common import _fetch_video_meta, sanitize_filename  # noqa: E402
-from scripts.lib.video_download import download_and_transcode, make_playable  # noqa: E402
-from subtitle_player.backend import translator  # noqa: E402
-from subtitle_player.backend.parser import detect_lang  # noqa: E402
+from video_translate.core import transcript_common as tc  # noqa: E402
+from video_translate.core.transcript_common import _fetch_video_meta, sanitize_filename  # noqa: E402
+from video_translate.core.video_download import download_and_transcode, make_playable  # noqa: E402
+from video_translate.translate import translator  # noqa: E402
+from video_translate.translate.parser import detect_lang  # noqa: E402
 
 from . import store  # noqa: E402
 from .jobs import Job, load_result, save_result  # noqa: E402

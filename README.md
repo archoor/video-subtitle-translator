@@ -125,12 +125,12 @@ npm run dist     # 打包便携 exe → release/VideoTranslate.exe
 ## 📁 项目结构
 
 ```
-video_translate/        FastAPI 后端 + 原生前端 + Electron 桌面外壳
+video_translate/        单一顶层包
   backend/              app(路由) · pipeline(编排) · live_transcribe(STT) · jobs · store · paths
+  core/                 媒体处理：transcript_common · video_download · audio_to_transcript · audio_to_funasr
+  translate/            翻译：translator · translate_config · parser · models · paths
   frontend/             index.html · app.js · style.css · i18n.js
   desktop/              Electron main/preload/loading + 图标 + 打包配置
-scripts/                复用：视频下载、转码、VAD/STT（transcript_common / video_download / audio_to_*）
-subtitle_player/backend/ 复用：LLM 翻译、翻译配置、源语言判定、字幕模型
 ```
 
 ## ⚠️ 已知限制

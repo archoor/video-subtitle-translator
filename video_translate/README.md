@@ -2,15 +2,16 @@
 
 输入一个视频 URL（YouTube / B站 等），在网页上**播放视频**，同时后台**提取音频 → 转录文字 → 翻译中文**，以**双语字幕**形式显示在视频下方。视频下载/转码完成后即可播放，字幕**边播边出**。
 
-本子项目大量复用仓库内既有能力，几乎不重写核心逻辑：
+核心能力与对应模块：
 
-| 能力 | 复用模块 |
+| 能力 | 模块 |
 |------|---------|
-| 视频下载 + 转 Windows 可播放 mp4 | `scripts/lib/video_download.py::download_and_transcode` |
-| VAD 分段 + 云端 STT 流式转录 | `scripts/lib/transcript_common.py` + `scripts/audio_to_transcript.py` |
-| LLM 批量翻译（流式 SSE + 缓存） | `subtitle_player/backend/translator.py` |
-| 翻译参数配置（面板 + .env） | `subtitle_player/backend/translate_config.py` |
-| 字幕数据模型 / 源语言判定 | `subtitle_player/backend/models.py` · `parser.py` |
+| 视频下载 + 转 Windows 可播放 mp4 | `video_translate/core/video_download.py::download_and_transcode` |
+| VAD 分段 + 云端 STT 流式转录 | `video_translate/core/transcript_common.py` + `audio_to_transcript.py` |
+| fun-asr 后端（句级时间戳） | `video_translate/core/audio_to_funasr.py` |
+| LLM 批量翻译（流式 SSE + 缓存） | `video_translate/translate/translator.py` |
+| 翻译参数配置（面板 + .env） | `video_translate/translate/translate_config.py` |
+| 字幕数据模型 / 源语言判定 | `video_translate/translate/models.py` · `parser.py` |
 
 ## 工作原理
 
@@ -56,7 +57,7 @@ uv run python video_translate/run.py
 - **STT**：`.env` 中 `STT_BASE_URL` / `STT_API_KEY`（缺省回退 `BASE_URL` / `API_KEY`），模型 `STT_MODEL`（默认 `FunAudioLLM/SenseVoiceSmall`）。
 - **翻译**：⚙ 设置面板填写 Base URL / API Key / 模型（本地保存，立即生效），或在 `.env` 中配置 `TRANSLATE_*` / `DASHSCOPE_*`。默认百炼 `qwen3.6-flash`。
 
-> 与 `subtitle_player` 共用翻译配置（保存在 `%APPDATA%/SubtitlePlayer/translate_config.json`）。
+> 翻译配置保存在 `%APPDATA%/VideoTranslate/translate_config.json`。
 > 下载的视频与字幕缓存保存在 `%APPDATA%/VideoTranslate/media/`。
 
 依赖：`yt-dlp`、`ffmpeg`/`ffprobe` 需在 PATH 中（ffmpeg 用于转码、抽段、VAD）。

@@ -16,7 +16,7 @@ import time
 import webbrowser
 from pathlib import Path
 
-# 注入项目根，使后端可 import scripts.* 与 subtitle_player.*
+# 注入项目根，使后端可 import video_translate.*（直接运行脚本时）
 _ROOT = Path(__file__).resolve().parents[1]
 if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))

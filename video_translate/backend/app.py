@@ -8,7 +8,7 @@ FastAPI 应用：托管前端 + 视频字幕翻译流水线接口。
   GET  /api/job/{id}           读取 job 当前快照
   GET  /api/job/{id}/events    SSE：阶段 / 视频就绪 / 转录段 / 译文 / 完成
   GET  /api/video/{id}         以 HTTP Range 服务本地 mp4（供 <video> 拖动 seek）
-  GET  /api/translate-config   读取翻译参数（复用 subtitle_player）
+  GET  /api/translate-config   读取翻译参数
   PUT  /api/translate-config   保存翻译参数
   POST /api/translate-config/reset 重置
 """
@@ -21,7 +21,7 @@ import json
 import sys
 from pathlib import Path
 
-# 注入仓库根，确保可 import scripts.* 与 subtitle_player.*
+# 注入仓库根，确保可 import video_translate.*（直接运行脚本时）
 _ROOT = Path(__file__).resolve().parents[2]
 if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
@@ -30,8 +30,8 @@ from fastapi import FastAPI, File, Request, UploadFile  # noqa: E402
 from fastapi.responses import FileResponse, JSONResponse, Response, StreamingResponse  # noqa: E402
 from pydantic import BaseModel, Field  # noqa: E402
 
-from subtitle_player.backend import translator  # noqa: E402
-from subtitle_player.backend.translate_config import (  # noqa: E402
+from video_translate.translate import translator  # noqa: E402
+from video_translate.translate.translate_config import (  # noqa: E402
     get_config_public,
     reset_user_config,
     save_user_config,

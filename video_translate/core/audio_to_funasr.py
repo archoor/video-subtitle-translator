@@ -83,7 +83,7 @@ _ROOT = Path(__file__).resolve().parent.parent
 if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
-from scripts.lib import transcript_common as tc
+from . import transcript_common as tc
 
 # ── 常量 ──────────────────────────────────────────────────────────────────────
 BATCH_WORKERS: int = tc.BATCH_WORKERS

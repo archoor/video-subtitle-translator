@@ -27,13 +27,13 @@ import tempfile
 from pathlib import Path
 from typing import Callable, Iterator
 
-# 注入仓库根，确保可 import scripts.*
+# 注入仓库根，确保可 import video_translate.*（直接运行脚本时）
 _ROOT = Path(__file__).resolve().parents[2]
 if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
-from scripts.lib import transcript_common as tc  # noqa: E402
-from scripts.audio_to_transcript import (  # noqa: E402
+from video_translate.core import transcript_common as tc  # noqa: E402
+from video_translate.core.audio_to_transcript import (  # noqa: E402
     _get_cloud_stt_config,
     _transcribe_with_retry,
 )
@@ -95,7 +95,7 @@ def _transcribe_funasr(
     on_commit: Callable[[float], None] | None = None,
 ) -> Iterator[tuple[float, float, str]]:
     """分片调 fun-asr，逐片 yield (start, end, text)。配置/依赖问题向上抛出以便回落。"""
-    from scripts.audio_to_funasr import (  # noqa: E402
+    from video_translate.core.audio_to_funasr import (  # noqa: E402
         DEFAULT_LANGUAGE_HINTS,
         DEFAULT_POLL_TIMEOUT_S,
         DEFAULT_SPEAKER_COUNT,

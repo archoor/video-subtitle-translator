@@ -9,7 +9,7 @@ import time
 from pathlib import Path
 from typing import Callable
 
-from scripts.lib.transcript_common import (
+from .transcript_common import (
     _YTDLP_DOWNLOAD_TIMEOUT,
     _YTDLP_SOCKS5_PROXY,
     _fetch_video_meta,
